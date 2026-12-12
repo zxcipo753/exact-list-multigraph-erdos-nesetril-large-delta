@@ -1156,8 +1156,9 @@ def weighted_examples():
     old = F(sum(len(adj[x]) ** 2 for x in adj), 2 * len(bond) * n)
     new = F(sum(len(adj[x]) * inc[x] for x in adj), 2 * len(bond) * n)
     need((parent, old, new) == (HALF, F(1, 4), HALF), "old and new degree extensions")
-    # All maps on a triangle may occur. Two marked position pairs can have
-    # identical images on the bond. Parent marks are not squared in a product.
+    # Distinct marked position pairs may have the same image on a bond.
+    # The two outer positions may coincide when their pair is a nonedge.
+    # Parent marks are not squared in a product.
     edges = [(0, 1)] * 3
     extra = len(edges) - 1
     root_count = 2 * extra
@@ -1391,7 +1392,7 @@ def weight_bounds(d=STEP, rounds=ROUNDS, r=RANK, inflation=BIG, drift=ten(60)):
     need(rounds * drift < ten(27) < ten(21) and 1 - d * (1 + ten(27)) >= s, "weight drift")
     need(1 + ten(27) < 2 and 2 * d < 1 and (ten(21) + ten(27) + 2*d) / s < ten(20),
          "extra coin probability")
-    # For 0<=x<=1, -log(1-x)<=x/(1-x), and exp(-x)<=1-x+x^2/2.
+    # For 0<=x<1, -log(1-x)<=x/(1-x), and exp(-x)<=1-x+x^2/2.
     # For j>=2 the duplicate absences cost j-1 <= binom(j,2).
     need(all(j-1 <= j*(j-1)//2 for j in range(2, r+1)), "pair correction")
     eps_coeff = 2 * d * r**2 * 200 * inflation
@@ -1652,8 +1653,8 @@ def dp_checks():
                     need(all(maps[y, root][maps[x, y][c]] == maps[x, root][c] for c in range(3)),
                          "DP ball equality")
                     count += 1
-    # A nontrivial globally consistent K-cover: local permutations change
-    # every row's labels. Explicitly pull back an injective ordinary solution.
+    # A nontrivial globally consistent K-cover: the local permutations vary
+    # with the row. Explicitly pull back an injective ordinary solution.
     K = palette(3)
     perms = [tuple((j+2*i) % K for j in range(K)) for i in range(len(H))]
     maps = {(i, j): tuple(perms[j].index(c) for c in perms[i]) for i, S in enumerate(H) for j in S}
@@ -1676,7 +1677,7 @@ def dp_checks():
 
 def toy_partition(edges, cap=6, limit=9):
     # Reduced thresholds on a toy graph. The first deletion cutoff is
-    # limit/cap. The second is an eighth of this, as in the doubling proof.
+    # limit/cap. The second is one tenth of this, matching the proof ratio.
     H = conflict_sets(edges)
     n = max(degrees(edges).values())
     ell = (2*n*n-1).bit_length()
@@ -1684,6 +1685,7 @@ def toy_partition(edges, cap=6, limit=9):
     remaining = set(range(len(edges)))
     groups = []
     loads = Counter()
+    second_pruned = 0
     balls = [set(B) for B in combinations(verts, min(len(verts), cap))]
 
     def inside(rows, B):
@@ -1715,7 +1717,9 @@ def toy_partition(edges, cap=6, limit=9):
             B = larger
         else:
             raise Invalid("toy doubling")
-        group = prune(inside(F1, larger), F(limit, 8*cap))
+        pre = inside(F1, larger)
+        group = prune(pre, F(limit, 10*cap))
+        second_pruned += len(pre) - len(group)
         need(group and group <= remaining, "nonempty second pruning")
         reach = {center}
         for _ in range(j+2):
@@ -1724,7 +1728,7 @@ def toy_partition(edges, cap=6, limit=9):
         groups.append(group)
         remaining -= group
         loads.update(set(degrees([edges[i] for i in group])))
-    need(max(loads.values(), default=0) * limit <= 8*cap*n, "group incident bound")
+    need(max(loads.values(), default=0) * limit <= 10*cap*n, "group incident bound")
     need(len(remaining) + sum(map(len, groups)) == len(edges), "group partition")
     need(all(len(inside(remaining, B)) <= limit for B in balls), "small vertex sets")
     # Use varying lists and deterministic sample marks to test reserve separation.
@@ -1739,7 +1743,7 @@ def toy_partition(edges, cap=6, limit=9):
             for y in H[x] | {x}:
                 main[y] -= marked[g]
     need(all(res[x].isdisjoint(main[y]) for x in res for y in H[x] | {x}), "reserve separation")
-    return len(groups), len(remaining)
+    return len(groups), len(remaining), second_pruned
 
 
 def sparse_examples():
@@ -1765,8 +1769,16 @@ def sparse_examples():
              list(combinations(range(7), 2)), [(i, i+1) for i in range(8)]*3,
              [(0, i) for i in range(1,9)]*3, [(i,i+1) for i in range(8)]]
     results = [toy_partition(g) for g in cases]
-    need(any(x > 1 for x,y in results) and any(y for x,y in results), "toy partition coverage")
-    print("Toy partitions", len(results), "groups", sum(x for x,y in results))
+    # Add a reduced case with active second pruning (threshold 120/(10*6) = 2 removes (1,3)).
+    active = ([(0,1)]*31 + [(0,2)]*31 + [(1,2)]*32 +
+              [(1,3)] + [(3,4)]*31 + [(4,5)])
+    res_active = toy_partition(active, cap=6, limit=120)
+    need(res_active[0] == 1 and res_active[1] == 33 and res_active[2] == 1,
+         "active second pruning")
+    results.append(res_active)
+    need(any(x > 1 for x,y,z in results) and any(y for x,y,z in results) and
+         any(z > 0 for x,y,z in results), "toy partition coverage")
+    print("Toy partitions", len(results), "groups", sum(x for x,y,z in results))
 
 
 def small_paths():

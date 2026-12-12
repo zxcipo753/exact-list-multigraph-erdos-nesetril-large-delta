@@ -14,11 +14,11 @@ contact:
     given-names: "Qian"
     email: "qianpeng@student.unimelb.edu.au"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-13"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/zxcipo753/exact-list-multigraph-erdos-nesetril-large-delta"
-url: "https://github.com/zxcipo753/exact-list-multigraph-erdos-nesetril-large-delta/releases/tag/v1.0.0"
+url: "https://github.com/zxcipo753/exact-list-multigraph-erdos-nesetril-large-delta/releases/tag/v1.1.0"
 keywords:
   - "strong list edge coloring"
   - "strong list chromatic index"

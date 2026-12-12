@@ -46,13 +46,13 @@ python3 -W error -I -B verify_exact_list_multigraph_en.py
 python3 -O -W error -I -B verify_exact_list_multigraph_en.py
 ~~~
 
-The recorded runs exited successfully with byte-identical standard output (819 bytes ending in **PASS**). Peak RSS was 95,387,648 bytes and 99,516,416 bytes respectively, both below 100 MiB.
+The recorded runs exited successfully with byte-identical standard output (819 bytes ending in **PASS**). Peak RSS was 105,693,184 bytes and 105,824,256 bytes respectively, both below 105 MiB.
 
 | SHA-256 input | Digest |
 | --- | --- |
-| Program | `d782245db6d4746b957bd085758cdf343231940fcd3daef54b1a7677fe58004f` |
+| Program | `0b985642f519f5bff95f81271b11f72d49ff3e7bb0ed21091419b5839226994a` |
 | Decoded integer data (6,412,487 bytes) | `370fed35f57c6c7dd52f6b2194acc0ec0632d111d62c62d691323efe42ee2240` |
-| Standard output | `9e08ef75c2a045f71f9f67c2ab1beec80306eff0ea2b7da99bdb074fe8f36340` |
+| Standard output | `5b00abad7393347715a75dbec7b8566459c73c1b74f0729ab668bfb944478af5` |
 
 The computer-checked part of the proof is the finite integer certificate in Section 1.4. The six columns share a catalog of 379,707 state classes. Each has zero negative coefficients and meets the eight defect margins. The data contain 12,789 degree rows, 4,151 square vectors in 153 groups, 627 lower and 680 upper interval rows, and 21 auxiliary polynomial rows.
 
@@ -63,7 +63,7 @@ Section 14 distinguishes the general proof from the additional arithmetic and fi
 | Size identities and odd parity | Formal signed variables and $5+35+126=166$ profiles with $\Delta=2a+1$ symbolic |
 | Exterior incidences and odd links | 7,988 exterior incidence profiles, 11 five-cycle covers, 18 odd double-link extensions |
 | Variable lists | 241 list extensions, 350 pairs given a common color, 130 skipped pairs |
-| Local reserves | 6 reduced partition tests yielding 12 groups |
+| Local reserves | 7 reduced partition tests yielding 13 groups (including active second pruning) |
 | Correspondence transport | 8,748 local DP comparisons and a long-cycle twist |
 | Paths and owners | 1,212 maximum partial states, 4,788 path prefixes, 5,988 owner incidences |
 | Offers and survival | 64 four-request offer and forest distributions, 256 one-round outcomes |

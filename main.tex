@@ -1010,7 +1010,8 @@ must share a name with that unique nonneighbor. We therefore pair
 rows before deciding which colors can be shared.
 
 Lemmas~\ref{lem:flanks} and~\ref{lem:mates} give $q_*=P+E-m$ disjoint
-pairs. Process them in any order.
+pairs; whenever $M=0$ and $s\le5$, fix the mates with the congestion
+bound of Lemma~\ref{lem:mates}. Process them in any order.
 If a name common to the two residual lists is available, assign it
 to both and delete it from all other unassigned rows. Otherwise
 leave both edges for the matching test. This never creates a conflict.
@@ -1652,9 +1653,8 @@ vertex once. Each prefix ends at the predecessor of the first
 suffix position, so that predecessor receives one assignment
 even when its prefix is empty. The first repeated color is assigned to the nonadjacent $x,y$.
 Each subsequent repeated color goes to different vertices of the same old
-color, which were nonadjacent. Every assignment on the two prefixes uses a
-color distinct from
-the other prefix colors and the suffix colors. The arrows protect
+color, which were nonadjacent. The assignments made along prefix edges, at vertices strictly preceding
+$x,y$, have pairwise distinct colors outside the suffix. The arrows protect
 against unchanged neighbors. This remains a valid shift even if its length
 exceeds $T$. We fill two holes and create one, a contradiction.
 
@@ -1854,8 +1854,9 @@ hold.
 
 \begin{proof}
 For the first condition, each count comprises at most $k$ old holes
-plus a sum of independent indicators of mean at most $2N$, $10^{-4}N$
-or $0.26N$, respectively. Equation \eqref{eq:tails} gives failure probability
+plus a sum of independent indicators of mean at most $2N$, $10^{-4}N$,
+or $0.26N$ (the last on $\{z:z\prec_y x\}\cap N_H(x)$ for each
+nonexceptional $x$ in the order at $y$), respectively. Equation \eqref{eq:tails} gives failure probability
 below $e^{-2h}$ for each test.
 
 \paragraph{Retaining distinct colors.}
@@ -1911,15 +1912,19 @@ not conditioned the entire experiment on the set $U$.
 \paragraph{Simultaneous selection and splitting.}
 Group the tests by $x$ or ordering center $y$. At $x$ test the
 surviving count and at most $K$ names. At $y$ test the neighborhood
-count, the exception count and at most $D$ initial segments. A
+count, the exception count, and for each nonexceptional $x$ in the
+order at $y$ the intersection of $\{z:z\prec_y x\}\cap N_H(x)$ with $X$
+(at most $D$ such sets). A
 neighboring request and its owner are within two steps of $x$.
 There are at most
 $10D^2$ per center, each using trials within distance three, and
 $10D^2 e^{-2h}<e^{-h}$. The local lemma fixes the selection.
-Now independently designate each selected owner as backup with
-probability $0.06$. At each request use just $\lceil0.46N\rceil$
-of the surviving options. Their owners are distinct and independent
-in this last split. The two means are at least
+After fixing this selection, first take $\lceil0.46N\rceil$ of the
+surviving options in a deterministic order at each request (possible
+since $\lceil0.46N\rceil<0.47N$). Now independently designate each
+selected owner as backup with probability $0.06$. At each request,
+the owners of these $\lceil0.46N\rceil$ fixed options are distinct and
+independent in this last split. The two means are at least
 $0.94(0.46)N$ and $0.06(0.46)N$. Thus \eqref{eq:tails} and the local
 lemma with radius one give at least $m_1,m_2$ of the respective
 kinds simultaneously. Indeed $1/N<0.001$, so the gaps from the
@@ -2185,8 +2190,9 @@ all proposals by a family of independent indicators.
 Use the uniform random numbers for proposals also to flag potential
 proposals, even if the edge is dead, at threshold $d B w_e$ in each
 round. The flags are independent over all edge-round pairs, contain
-all actual proposals and have total probability $JdBw_e=40Bw_e\le B'w_e$
-for each edge over the rounds. A conflict here means an incompatible
+all actual proposals and have expected count (sum of probabilities
+over the rounds) $JdBw_e=40Bw_e\le B'w_e$
+for each edge. A conflict here means an incompatible
 pair of options in the two offers, regardless of intersection or
 round. For each flag the sum of opposing flag probabilities is at most
 \[
@@ -2194,10 +2200,10 @@ round. For each flag the sum of opposing flag probabilities is at most
 \]
 by the $\xi N$ bound and the marginal $1/m_1\le3/N$.
 Indeed each of at most $r$ requests in the offer has at most
-$\xi N$ incompatible options, and the total probability of flags
+$\xi N$ incompatible options, and the sum of flag probabilities
 realizing one such main option is at most $B'/m_1$.
-Take as roots all flags on edges touching $A_y$. Their total
-probability is at most $3NB'$ by \eqref{eq:weights}. Apply \eqref{eq:forest} to
+Take as roots all flags on edges touching $A_y$. The sum of their
+probabilities is at most $3NB'$ by \eqref{eq:weights}. Apply \eqref{eq:forest} to
 roots and their possible opponents.
 The logarithm of the moment is bounded by
 $32\lambda\,3NB'<10^{-20}N$. Hence the probability of more
@@ -2514,7 +2520,7 @@ Odd double-link extensions & $18$\\
 List extensions & $241$\\
 \quad Pairs given a common color & $350$\\
 \quad Skipped pairs & $130$\\
-Reduced partition tests & $6$ ($12$ groups)\\
+Reduced partition tests & $7$ ($13$ groups)\\
 Local DP comparisons & $8{,}748$\\
 Long-cycle twist & $1$\\
 Maximum partial coloring states & $1{,}212$\\
@@ -2537,14 +2543,14 @@ formalization is claimed.
 
 The two recorded runs produced byte-identical standard output
 ($819$ bytes ending in \texttt{PASS}), with peak resident set size
-below $100$~MiB in each run.
+below $105$~MiB in each run.
 \begin{center}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Python flags & Exit & Elapsed (s) & Peak RSS (bytes)\\
 \midrule
-\texttt{-W error -I -B}    & 0 & 11.26 & $95{,}387{,}648$\\
-\texttt{-O -W error -I -B} & 0 &  9.60 & $99{,}516{,}416$\\
+\texttt{-W error -I -B}    & 0 & 7.83 & $105{,}693{,}184$\\
+\texttt{-O -W error -I -B} & 0 & 7.78 & $105{,}824{,}256$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -2554,13 +2560,13 @@ Python flags & Exit & Elapsed (s) & Peak RSS (bytes)\\
 \begin{tabular}{@{}l@{}}
 \toprule
 Program\\
-{\small\texttt{d782245db6d4746b957bd085758cdf343231940fcd3daef54b1a7677fe58004f}}\\
+{\small\texttt{0b985642f519f5bff95f81271b11f72d49ff3e7bb0ed21091419b5839226994a}}\\
 \addlinespace[3pt]
 Decoded integer data ($6{,}412{,}487$ bytes)\\
 {\small\texttt{370fed35f57c6c7dd52f6b2194acc0ec0632d111d62c62d691323efe42ee2240}}\\
 \addlinespace[3pt]
 Standard output\\
-{\small\texttt{9e08ef75c2a045f71f9f67c2ab1beec80306eff0ea2b7da99bdb074fe8f36340}}\\
+{\small\texttt{5b00abad7393347715a75dbec7b8566459c73c1b74f0729ab668bfb944478af5}}\\
 \bottomrule
 \end{tabular}
 \end{center}

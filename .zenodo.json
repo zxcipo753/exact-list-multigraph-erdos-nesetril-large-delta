@@ -58,7 +58,7 @@
     ],
     "publication_date": "2026-12-13",
     "publisher": "Zenodo",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "<p>For every integer Δ ≥ 10<sup>1000000</sup> and every finite loopless multigraph of maximum degree at most Δ, arbitrary lists of size at least K = Δ² + ⌊Δ/2⌋² on the individual edge copies admit a strong edge coloring. Degrees count multiplicities. The bound is uniform in the order of the graph and the color alphabet, with no further restriction on multiplicity. Complete five-cycle blow-ups attain equality for both parities. For Δ = 2a + 1 the bound saves a colors over ⌊5Δ²/4⌋.</p>\n<p>A reciprocal inequality for cliques of H = L(G)² separates the proof into two cases. Near equality forces five large complete links. In the enlarged five-part subgraph, one representative per occupied link pair and a count of surplus incidences allow every coloring of the induced exterior to extend. A pair of nonconflicting rows either takes a common color or forces an omission from any deficient set of lists. Signed part-size deviations give the exact odd correction.</p>\n<p>Under a fixed reciprocal gap, two minimum-degree prunings around a slowly growing ball in the support isolate disjoint groups of edge copies for local reserves. The sparse remainder permits an ordering of color requests. After dispersing uncolored rows and erasing a sample of the coloring, a fractional matching of rank 1001 allocates each released color to independent sets of requests. Local probability estimates control uncovered requests and conflicts between different owners.</p>\n<p>The same sharp bound holds for strong correspondence coloring when the forbidden matchings restricted to K local options per row admit simultaneous bijective extensions, reversed by inversion, with identity transport on every simple cycle of H of length at most 4 · 10<sup>122</sup>⌈log<sub>2</sub>(2Δ²)⌉ + 1.</p>",
     "rights": [
       {
@@ -104,7 +104,7 @@
     ],
     "related_identifiers": [
       {
-        "identifier": "https://github.com/zxcipo753/exact-list-multigraph-erdos-nesetril-large-delta/releases/tag/v1.0.0",
+        "identifier": "https://github.com/zxcipo753/exact-list-multigraph-erdos-nesetril-large-delta/releases/tag/v1.1.0",
         "scheme": "url",
         "relation_type": {
           "id": "issupplementedby"
